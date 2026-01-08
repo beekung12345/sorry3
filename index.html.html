@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ขอโทษนะพี่เดือน</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff7f9;
+      padding: 30px;
+      max-width: 380px;
+      width: 90%;
+      border-radius: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      border: 1px solid #ffd1dc;
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 40px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff8fab;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+
+    #noBtn {
+      background: #b5b5b5;
+      top: 0;
+      left: 10px;
+    }
+
+    /* เต็มจอ */
+    .fullscreen {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      font-size: 2rem;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>เค้าอยากคุยมาก<br>แต่ดันเผลอหลับ</h1>
+
+    <p>
+      อยากคุยมากนะพี่เดือน<br>
+      มีเรื่องอยากจะเล่าให้ฟังเยอะมากเลย<br>
+      ไม่ได้ตั้งใจหลับจริง ๆ<br>
+      แค่ผมรอแล้วมันหลับไม่รู้ตัวคับ
+    </p>
+
+    <div class="question">พี่เดือนหายงอนได้มั้ย</div>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="forgive()">หายงอน 🤍</button>
+      <button id="noBtn">ยังไม่หาย 🥺</button>
+    </div>
+
+    <div id="msgYes" class="message">
+      เย้ 🤍 ขอบคุณนะ<br>
+      คืนนี้ขอโทรไปคุยกันได้มั้ย
+    </div>
+  </div>
+
+  <script>
+    let escapeCount = 0;
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      escapeCount++;
+
+      // ทุกครั้งที่หนี → ปุ่มหายงอนใหญ่ขึ้น
+      yesBtn.style.transform = `translateX(-50%) scale(${1 + escapeCount * 0.15})`;
+
+      // ถ้าหนีครบ 5 ครั้ง → บังคับ
+      if (escapeCount >= 5) {
+        noBtn.style.display = "none";
+        yesBtn.classList.add("fullscreen");
+        yesBtn.innerText = "หายงอนเถอะนะ 🤍";
+      }
+    }
+
+    // หนีเมาส์ (คอม)
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    // หนีนิ้ว (มือถือ)
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function forgive() {
+      document.getElementById("msgYes").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
